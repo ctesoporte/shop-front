@@ -1,5 +1,7 @@
 // src/lib/adminOwner.ts
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+import { apiBaseUrl } from "@/lib/api-base-url"
+
+const API_URL = apiBaseUrl
 
 function authHeaders() {
   const t = typeof window !== 'undefined' ? localStorage.getItem('token') : null;

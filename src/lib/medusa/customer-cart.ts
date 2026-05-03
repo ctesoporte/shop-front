@@ -1,8 +1,10 @@
+import { apiBaseUrl } from "@/lib/api-base-url"
+
 export async function getLatestCustomerCart(token: string) {
   const cartId = localStorage.getItem('cart_id')
   if (!cartId) return null
 
-  const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+  const API_URL = apiBaseUrl
 
   const res = await fetch(`${API_URL}/carts/${cartId}`, {
     headers: {

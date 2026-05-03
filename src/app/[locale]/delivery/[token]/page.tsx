@@ -3,7 +3,9 @@
 
 import { useEffect, useMemo, useRef, useState, use } from 'react'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!
+import { apiBaseUrl } from '@/lib/api-base-url'
+
+const API_URL = apiBaseUrl
 
 // límites de cliente (manténlos alineados con el backend)
 const MAX_MB = Number(process.env.NEXT_PUBLIC_DELIVERY_MAX_MB ?? 6)

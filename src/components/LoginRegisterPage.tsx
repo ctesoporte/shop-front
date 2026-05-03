@@ -4,8 +4,9 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useCustomer } from '@/context/CustomerContext'
 import { toast } from 'sonner'
+import { apiBaseUrl } from '@/lib/api-base-url'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+const API_URL = apiBaseUrl
 
 type Dict = {
   login: { title: string; email: string; password: string; submit: string; success: string; error: string; forgot: string }

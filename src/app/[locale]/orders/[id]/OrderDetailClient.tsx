@@ -7,8 +7,9 @@ import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { useCustomer } from '@/context/CustomerContext'
 import type { Dict } from '@/types/Dict'
 import Thumb from '@/components/Thumb'
+import { apiBaseUrl } from '@/lib/api-base-url'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!
+const API_URL = apiBaseUrl
 
 // % fee de tarjeta configurable (default 3)
 const CARD_FEE_PCT = Number(process.env.NEXT_PUBLIC_CARD_FEE_PCT ?? '3')

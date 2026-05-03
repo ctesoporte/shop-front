@@ -10,8 +10,9 @@ import {
 } from '@/lib/adminApi'
 import { toast } from 'sonner'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { apiBaseUrl } from '@/lib/api-base-url'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!
+const API_URL = apiBaseUrl
 
 type Owner = { id: number; name: string; email?: string | null }
 

@@ -1,8 +1,10 @@
+import { apiBaseUrl } from "@/lib/api-base-url"
+
 export async function getOrCreateCart(
   customerId?: string,
   forceNew = false
 ): Promise<{ id: string }> {
-  const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+  const API_URL = apiBaseUrl
   const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
 
   const key = customerId ? `cart_id_${customerId}` : 'cart_id_guest';

@@ -3,7 +3,9 @@ import { useState } from 'react' // ← quitamos useEffect
 import { toast } from 'sonner'
 import { Wrench, ShieldAlert } from 'lucide-react'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!
+import { apiBaseUrl } from '@/lib/api-base-url'
+
+const API_URL = apiBaseUrl
 
 type MaintMode = 'off' | 'admin_only' | 'full'
 type MaintState = { mode: MaintMode; message?: string | null }

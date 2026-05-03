@@ -7,6 +7,7 @@ import { useCustomer } from '@/context/CustomerContext'
 import { toast } from 'sonner'
 import dynamic from 'next/dynamic'
 import type { Dict } from '@/types/Dict'
+import { apiBaseUrl } from '@/lib/api-base-url'
 
 // Tipar el componente dinámico (sin any)
 const RecipientsBook = dynamic<{ dict: Dict }>(
@@ -14,7 +15,7 @@ const RecipientsBook = dynamic<{ dict: Dict }>(
   { ssr: false }
 )
 
-const API_URL: string = process.env.NEXT_PUBLIC_API_BASE_URL as string
+const API_URL = apiBaseUrl
 
 type Props = {
   locale: string

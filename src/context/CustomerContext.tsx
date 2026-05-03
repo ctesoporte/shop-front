@@ -3,7 +3,9 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+import { apiBaseUrl } from '@/lib/api-base-url'
+
+const API_URL = apiBaseUrl
 
 type CustomerMetadata = {
   role?: 'admin' | 'owner' | 'delivery' | ''

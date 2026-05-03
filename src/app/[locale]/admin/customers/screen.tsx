@@ -7,8 +7,10 @@ import AdminTabs from '@/components/admin/AdminTabs'
 import { toast } from 'sonner'
 import { ChevronLeft, ChevronRight, MapPin, Phone } from 'lucide-react'
 
+import { apiBaseUrl } from '@/lib/api-base-url'
+
 // === API ===
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!
+const API_URL = apiBaseUrl
 
 const authHeaders = (): HeadersInit => {
   const h: Record<string, string> = { 'Content-Type': 'application/json' }

@@ -1,12 +1,12 @@
 // src/lib/auth.ts
+import { apiBaseUrl } from "@/lib/api-base-url"
+
 export async function checkCustomerAuth(): Promise<boolean> {
   try {
     const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null
     if (!token) return false
 
-    const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;    
-
-    const res = await fetch(`${API_URL}/customers/me`, {
+    const res = await fetch(`${apiBaseUrl}/customers/me`, {
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',

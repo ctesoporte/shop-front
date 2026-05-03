@@ -1,4 +1,5 @@
 // src/lib/products.ts
+import { apiBaseUrl } from "@/lib/api-base-url"
 
 export type DeliveryLocation = {
   country: 'US' | 'CU'
@@ -90,7 +91,7 @@ type SearchResponse = {
   has_more?: boolean
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL as string
+const API_URL = apiBaseUrl
 
 /** Helper para construir los query params de ubicación (country/province/area_type). */
 function buildLocParams(loc?: DeliveryLocation) {

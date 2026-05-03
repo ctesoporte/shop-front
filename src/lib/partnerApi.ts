@@ -1,4 +1,6 @@
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+import { apiBaseUrl } from "@/lib/api-base-url"
+
+const API_URL = apiBaseUrl
 
 const authHeaders = (): HeadersInit => {
   const h: Record<string, string> = { 'Content-Type': 'application/json' };

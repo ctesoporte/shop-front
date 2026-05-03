@@ -4,7 +4,9 @@ import { useState } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { toast } from 'sonner'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!
+import { apiBaseUrl } from '@/lib/api-base-url'
+
+const API_URL = apiBaseUrl
 
 export default function ForgotPasswordPage() {
   const router = useRouter()

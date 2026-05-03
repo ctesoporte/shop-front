@@ -1,5 +1,7 @@
+import { apiBaseUrl } from "@/lib/api-base-url"
+
 export async function checkCustomerAuth(): Promise<boolean> {
-  const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+  const API_URL = apiBaseUrl
   try {
     const token = localStorage.getItem('token')
     if (!token) return false

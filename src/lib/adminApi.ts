@@ -1,4 +1,6 @@
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+import { apiBaseUrl } from "@/lib/api-base-url"
+
+const API_URL = apiBaseUrl
 
 function authHeaders() {
   const t = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
@@ -201,7 +203,7 @@ export async function uploadCategoryImage(id: number, file: File) {
   const token = localStorage.getItem('token') || ''
   const fd = new FormData()
   fd.append('file', file)
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/admin/upload/category/${id}`, {
+  const res = await fetch(`${API_URL}/admin/upload/category/${id}`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },
     body: fd,

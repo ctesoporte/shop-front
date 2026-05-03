@@ -19,8 +19,9 @@ import {
   type CreateRecipientCUInput,
   type CreateRecipientUSInput,
 } from '@/lib/recipients'
+import { apiBaseUrl } from '@/lib/api-base-url'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+const API_URL = apiBaseUrl
 const CARD_FEE_PCT = Number(process.env.NEXT_PUBLIC_CARD_FEE_PCT ?? '3')
 const FEE_RATE = Number.isFinite(CARD_FEE_PCT) ? CARD_FEE_PCT / 100 : 0
 const THREE_DS_ENABLED =

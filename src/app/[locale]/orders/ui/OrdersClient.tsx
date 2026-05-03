@@ -5,7 +5,9 @@ import { useRouter } from 'next/navigation'
 import { useCustomer } from '@/context/CustomerContext'
 import { ArrowLeft } from 'lucide-react'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!
+import { apiBaseUrl } from '@/lib/api-base-url'
+
+const API_URL = apiBaseUrl
 
 type Item = {
   product_id: number

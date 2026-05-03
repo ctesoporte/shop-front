@@ -2,6 +2,8 @@
 // Unifica llamadas de Encargos y tipa correctamente los headers para evitar
 // "No overload matches this call" en fetch.
 
+import { apiBaseUrl } from "@/lib/api-base-url"
+
 export type AreaTypeCU =
   | 'city' | 'municipio'            // ← lo que hoy devuelve computeAreaType
   | 'hab_city' | 'hab_rural'        // ← por si en el futuro normalizas
@@ -82,7 +84,7 @@ export type PayDirectResponse = {
 
 export type EncargosRemoveArg = number | { all: true };
 
-const API = process.env.NEXT_PUBLIC_API_BASE_URL!
+const API = apiBaseUrl
 
 // ===== Headers helpers (TIPADOS) =====
 type HeadersDict = Record<string, string>

@@ -2,7 +2,9 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!
+import { apiBaseUrl } from '@/lib/api-base-url'
+
+const API_URL = apiBaseUrl
 type Mode = 'off' | 'admin_only' | 'full'
 
 export default function MaintenanceBanner() {

@@ -8,8 +8,9 @@ import React, {
   ReactNode,
 } from 'react'
 import { useCustomer } from './CustomerContext'
+import { apiBaseUrl } from '@/lib/api-base-url'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+const API_URL = apiBaseUrl
 
 type LineItemMetadata = {
   tax_cents?: number

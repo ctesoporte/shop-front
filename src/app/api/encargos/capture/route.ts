@@ -1,7 +1,8 @@
 // src/app/api/encargos/capture/route.ts
 import { NextResponse } from 'next/server'
+import { apiBaseUrl } from '@/lib/api-base-url'
 
-const API = process.env.NEXT_PUBLIC_API_BASE_URL
+const API = apiBaseUrl
 
 // ===== Tipos =====
 type CaptureIn = {

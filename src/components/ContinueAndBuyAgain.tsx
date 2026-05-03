@@ -10,8 +10,9 @@ import { useLocation } from '@/context/LocationContext'
 import { getProducts, type DeliveryLocation, type SimplifiedProduct } from '@/lib/products'
 import type { Dict as AppDict } from '@/types/Dict'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { apiBaseUrl } from '@/lib/api-base-url'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!
+const API_URL = apiBaseUrl
 
 // ---------- tipos de datos ----------
 type OrderItem = {

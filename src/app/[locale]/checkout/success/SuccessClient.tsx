@@ -6,7 +6,9 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import type { Dict } from '@/types/Dict'
 import Thumb from '@/components/Thumb'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!
+import { apiBaseUrl } from '@/lib/api-base-url'
+
+const API_URL = apiBaseUrl
 
 // Token para endpoints protegidos
 const authHeaders = (): HeadersInit => {

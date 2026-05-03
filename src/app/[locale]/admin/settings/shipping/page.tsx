@@ -16,9 +16,11 @@ import {
   type ShippingConfig,
   type CuZoneKey,
   type CuBranch,
-} from '@/lib/adminOwner';
+} from '@/lib/adminOwner'
 
-const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+import { apiBaseUrl } from '@/lib/api-base-url'
+
+const API_URL = apiBaseUrl
 
 /** Provincias/Municipios Cuba (para disponibilidad) */
 const PROVINCIAS_CUBA: Record<string, string[]> = {
