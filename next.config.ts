@@ -3,6 +3,18 @@ import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
 
+function originOf(url: string | undefined): string {
+  if (!url) return "";
+  try {
+    return new URL(url).origin;
+  } catch {
+    return "";
+  }
+}
+
+const apiOrigin = originOf(process.env.NEXT_PUBLIC_API_BASE_URL);
+const siteOrigin = originOf(process.env.NEXT_PUBLIC_SITE_ORIGIN);
+
 const nextConfig: NextConfig = {
   images: {
     // 👇 opcional pero ayuda en algunos entornos
@@ -44,6 +56,8 @@ const nextConfig: NextConfig = {
         "https://services.bmspay.com/testing",
         "https://valeleebackend.onrender.com",
         "http://localhost:4000",
+        apiOrigin,
+        siteOrigin,
         (isProd ? "" : "ws:"),
         (isProd ? "" : "http://localhost:3000"),
       ].filter(Boolean).join(" "),
